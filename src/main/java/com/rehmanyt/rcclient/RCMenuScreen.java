@@ -10,118 +10,88 @@ import net.minecraft.text.Text;
 
 public class RCMenuScreen extends Screen {
     private String category = "HUD";
-
     public RCMenuScreen() { super(Text.literal("RC Client")); }
 
-    @Override
-    protected void init() {
-        int panelX = (this.width - 430) / 2;
-        int panelY = (this.height - 300) / 2;
-        int sideX = panelX + 12;
-        int contentX = panelX + 150;
-        int y = panelY + 62;
-
-        String[] categories = {"HUD", "Performance", "Cosmetics", "Waypoints", "Accounts", "Multiplayer", "Video", "Integrations"};
-        for (int i = 0; i < categories.length; i++) addCategory(sideX, panelY + 48 + i * 27, categories[i]);
-
-        if (category.equals("HUD")) {
-            addToggle(contentX, y, "HUD Master", RCClient.isHudEnabled(), () -> RCClient.setHudEnabled(!RCClient.isHudEnabled()));
-            addToggle(contentX, y + 27, "FPS Counter", RCClient.isFpsEnabled(), () -> RCClient.setFpsEnabled(!RCClient.isFpsEnabled()));
-            addToggle(contentX, y + 54, "CPS Counter", RCClient.isCpsEnabled(), () -> RCClient.setCpsEnabled(!RCClient.isCpsEnabled()));
-            addToggle(contentX, y + 81, "Coordinates", RCClient.isCoordsEnabled(), () -> RCClient.setCoordsEnabled(!RCClient.isCoordsEnabled()));
-            addToggle(contentX, y + 108, "Keystrokes HUD", RCClient.isKeystrokesEnabled(), () -> RCClient.setKeystrokesEnabled(!RCClient.isKeystrokesEnabled()));
-        } else if (category.equals("Performance")) {
-            this.addDrawableChild(ButtonWidget.builder(Text.literal("Apply Max FPS preset"), b -> {
-                RCClient.applyMaxFpsPreset();
-                b.setMessage(Text.literal("Preset applied!"));
-            }).dimensions(contentX, y, 230, 24).build());
-            this.addDrawableChild(ButtonWidget.builder(Text.literal("Open Video Settings"), b ->
-                    MinecraftClient.getInstance().setScreen(new VideoOptionsScreen(this, MinecraftClient.getInstance(), MinecraftClient.getInstance().options)))
-                    .dimensions(contentX, y + 32, 230, 24).build());
-        } else if (category.equals("Cosmetics")) {
-            addCosmeticButton(contentX, y, "Crown", RCClient.getCrownStyle(), RCClient::nextCrownStyle);
-            addCosmeticButton(contentX, y + 32, "Cape", RCClient.getCapeStyle(), RCClient::nextCapeStyle);
-            addCosmeticButton(contentX, y + 64, "Pet", RCClient.getPetStyle(), RCClient::nextPetStyle);
-        } else if (category.equals("Waypoints")) {
-            this.addDrawableChild(ButtonWidget.builder(Text.literal("Save Current Location"), b -> {
-                RCClient.saveCurrentWaypoint(); clearAndInit();
-            }).dimensions(contentX, y, 230, 24).build());
-            addToggle(contentX, y + 32, "Show Waypoint", RCClient.isWaypointEnabled(), () -> RCClient.setWaypointEnabled(!RCClient.isWaypointEnabled()));
-            this.addDrawableChild(ButtonWidget.builder(Text.literal("Clear Waypoint"), b -> {
-                RCClient.clearWaypoint(); clearAndInit();
-            }).dimensions(contentX, y + 64, 230, 24).build());
-        } else if (category.equals("Accounts")) {
-            addInfoButton(contentX, y, "Microsoft account switcher", false, "Authentication integration not added");
-        } else if (category.equals("Multiplayer")) {
-            addInfoButton(contentX, y, "Multiplayer", true, "Use Minecraft multiplayer screen");
-            addInfoButton(contentX, y + 32, "Replay Mod", FabricLoader.getInstance().isModLoaded("replaymod"),
-                    FabricLoader.getInstance().isModLoaded("replaymod") ? "Detected" : "Install Replay Mod separately");
-        } else if (category.equals("Video")) {
-            this.addDrawableChild(ButtonWidget.builder(Text.literal("Open Minecraft Video Settings"), b ->
-                    MinecraftClient.getInstance().setScreen(new VideoOptionsScreen(this, MinecraftClient.getInstance(), MinecraftClient.getInstance().options)))
-                    .dimensions(contentX, y, 230, 24).build());
-            this.addDrawableChild(ButtonWidget.builder(Text.literal("Apply Max FPS preset"), b -> {
-                RCClient.applyMaxFpsPreset();
-                b.setMessage(Text.literal("Preset applied!"));
-            }).dimensions(contentX, y + 32, 230, 24).build());
+    @Override protected void init() {
+        int panelX=(width-470)/2, panelY=(height-330)/2, sideX=panelX+14, contentX=panelX+166, y=panelY+72;
+        String[] categories={"HUD","Performance","Cosmetics","Waypoints","Accounts","Multiplayer","Video","Integrations"};
+        for(int i=0;i<categories.length;i++) addCategory(sideX,panelY+66+i*28,categories[i]);
+        if(category.equals("HUD")) {
+            addToggle(contentX,y,"Master HUD",RCClient.isHudEnabled(),()->RCClient.setHudEnabled(!RCClient.isHudEnabled()));
+            addToggle(contentX,y+28,"FPS counter",RCClient.isFpsEnabled(),()->RCClient.setFpsEnabled(!RCClient.isFpsEnabled()));
+            addToggle(contentX,y+56,"CPS counter",RCClient.isCpsEnabled(),()->RCClient.setCpsEnabled(!RCClient.isCpsEnabled()));
+            addToggle(contentX,y+84,"Ping display",RCClient.isPingEnabled(),()->RCClient.setPingEnabled(!RCClient.isPingEnabled()));
+            addToggle(contentX,y+112,"Memory usage",RCClient.isMemoryEnabled(),()->RCClient.setMemoryEnabled(!RCClient.isMemoryEnabled()));
+            addToggle(contentX,y+140,"Coordinates",RCClient.isCoordsEnabled(),()->RCClient.setCoordsEnabled(!RCClient.isCoordsEnabled()));
+            addToggle(contentX,y+168,"Direction",RCClient.isDirectionEnabled(),()->RCClient.setDirectionEnabled(!RCClient.isDirectionEnabled()));
+            addToggle(contentX,y+196,"Keystrokes",RCClient.isKeystrokesEnabled(),()->RCClient.setKeystrokesEnabled(!RCClient.isKeystrokesEnabled()));
+        } else if(category.equals("Performance")) {
+            addButton(contentX,y,"Apply Max FPS preset",()->RCClient.applyMaxFpsPreset());
+            addButton(contentX,y+34,"Open Video Settings",()->MinecraftClient.getInstance().setScreen(new VideoOptionsScreen(this,MinecraftClient.getInstance(),MinecraftClient.getInstance().options)));
+        } else if(category.equals("Cosmetics")) {
+            addCosmetic(contentX,y,"CROWN",RCClient.getCrownStyle(),RCClient::nextCrownStyle);
+            addCosmetic(contentX,y+38,"CAPE",RCClient.getCapeStyle(),RCClient::nextCapeStyle);
+            addCosmetic(contentX,y+76,"PET",RCClient.getPetStyle(),RCClient::nextPetStyle);
+        } else if(category.equals("Waypoints")) {
+            addButton(contentX,y,"Save current location",()->{RCClient.saveCurrentWaypoint();clearAndInit();});
+            addToggle(contentX,y+36,"Show waypoint",RCClient.isWaypointEnabled(),()->RCClient.setWaypointEnabled(!RCClient.isWaypointEnabled()));
+            addButton(contentX,y+72,"Clear waypoint",()->{RCClient.clearWaypoint();clearAndInit();});
+        } else if(category.equals("Accounts")) {
+            addInfo(contentX,y,"Account switcher","Not implemented yet");
+        } else if(category.equals("Multiplayer")) {
+            addButton(contentX,y,"Open Multiplayer",()->MinecraftClient.getInstance().setScreen(new net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen(this)));
+            addInfo(contentX,y+38,"Replay Mod",FabricLoader.getInstance().isModLoaded("replaymod")?"Detected":"Install Replay Mod separately");
+        } else if(category.equals("Video")) {
+            addButton(contentX,y,"Open Video Settings",()->MinecraftClient.getInstance().setScreen(new VideoOptionsScreen(this,MinecraftClient.getInstance(),MinecraftClient.getInstance().options)));
+            addButton(contentX,y+34,"Apply Max FPS preset",()->RCClient.applyMaxFpsPreset());
         } else {
-            addInfoButton(contentX, y, "Sodium", FabricLoader.getInstance().isModLoaded("sodium"),
-                    FabricLoader.getInstance().isModLoaded("sodium") ? "Detected" : "Install separately");
-            addInfoButton(contentX, y + 29, "Sodium Extra", FabricLoader.getInstance().isModLoaded("sodium-extra"),
-                    FabricLoader.getInstance().isModLoaded("sodium-extra") ? "Detected" : "Install separately");
+            addInfo(contentX,y,"Sodium",FabricLoader.getInstance().isModLoaded("sodium")?"Detected":"Install separately");
+            addInfo(contentX,y+36,"Sodium Extra",FabricLoader.getInstance().isModLoaded("sodium-extra")?"Detected":"Install separately");
         }
-
-        this.addDrawableChild(ButtonWidget.builder(Text.literal("DONE"), b -> close())
-                .dimensions(panelX + 322, panelY + 264, 90, 22).build());
+        addButton(panelX+350,panelY+294,"DONE",this::close);
     }
-
-    private void addCategory(int x, int y, String name) {
-        this.addDrawableChild(ButtonWidget.builder(Text.literal((category.equals(name) ? "> " : "") + name),
-                b -> { category = name; clearAndInit(); })
-                .dimensions(x, y, 126, 22).build());
+    private void addCategory(int x,int y,String name) {
+        addDrawableChild(ButtonWidget.builder(Text.literal((category.equals(name)?"◆  ":"") + name),b->{category=name;clearAndInit();})
+                .dimensions(x,y,136,23).build());
     }
-
-    private void addToggle(int x, int y, String name, boolean enabled, Runnable action) {
-        this.addDrawableChild(ButtonWidget.builder(Text.literal(name + "   " + (enabled ? "ON" : "OFF")), b -> {
-            action.run(); clearAndInit();
-        }).dimensions(x, y, 230, 24).build());
+    private void addToggle(int x,int y,String name,boolean on,Runnable action) {
+        addDrawableChild(ButtonWidget.builder(Text.literal(name+"     "+(on?"ON":"OFF")),b->{action.run();clearAndInit();})
+                .dimensions(x,y,264,24).build());
     }
-
-    private void addCosmeticButton(int x, int y, String name, String style, Runnable action) {
-        this.addDrawableChild(ButtonWidget.builder(Text.literal(name + ": " + style + "  >"), b -> {
-            action.run(); clearAndInit();
-        }).dimensions(x, y, 230, 25).build());
+    private void addButton(int x,int y,String name,Runnable action) {
+        addDrawableChild(ButtonWidget.builder(Text.literal(name),b->action.run()).dimensions(x,y,264,25).build());
     }
-
-    private void addInfoButton(int x, int y, String name, boolean available, String detail) {
-        this.addDrawableChild(ButtonWidget.builder(Text.literal(name + ": " + detail), b -> {})
-                .dimensions(x, y, 230, 24).build());
+    private void addCosmetic(int x,int y,String name,String style,Runnable action) {
+        addDrawableChild(ButtonWidget.builder(Text.literal(name+"     "+style+"   ›"),b->{action.run();clearAndInit();})
+                .dimensions(x,y,264,28).build());
     }
-
-    @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        this.renderBackground(context, mouseX, mouseY, delta);
-        int x = (this.width - 430) / 2;
-        int y = (this.height - 300) / 2;
-        context.fill(x, y, x + 430, y + 300, 0xF0101016);
-        context.fill(x, y, x + 430, y + 3, 0xFFFF2638);
-        context.fill(x + 10, y + 40, x + 142, y + 258, 0xFF191920);
-        context.fill(x + 148, y + 40, x + 420, y + 258, 0xFF191920);
-        context.drawTextWithShadow(this.textRenderer, Text.literal("RC CLIENT"), x + 15, y + 14, 0xFFFF4655);
-        context.drawTextWithShadow(this.textRenderer, Text.literal("LUNAR / FEATHER-STYLE CONTROL CENTER"), x + 116, y + 16, 0xFFAAAAAA);
-        context.drawTextWithShadow(this.textRenderer, Text.literal(category.toUpperCase(java.util.Locale.ROOT)), x + 160, y + 48, 0xFFFFFFFF);
-        if (category.equals("Cosmetics")) {
-            context.drawTextWithShadow(this.textRenderer, Text.literal("3D crown, cape and pet styles."), x + 160, y + 158, 0xFFFFA0A8);
-        } else if (category.equals("Accounts")) {
-            context.drawTextWithShadow(this.textRenderer, Text.literal("Microsoft sign-in and token handling still need implementation."), x + 160, y + 112, 0xFFFFC45C);
-        } else if (category.equals("Waypoints")) {
-            String saved = RCClient.getSavedWaypoint().isEmpty() ? "No waypoint saved" : "Saved: " + RCClient.getSavedWaypoint();
-            context.drawTextWithShadow(this.textRenderer, Text.literal(saved), x + 160, y + 148, 0xFFFFC45C);
-        } else if (category.equals("Multiplayer")) {
-            context.drawTextWithShadow(this.textRenderer, Text.literal("Replay Mod is detected when installed; it remains a separate mod."), x + 160, y + 112, 0xFFAAAAAA);
+    private void addInfo(int x,int y,String name,String value) {
+        addDrawableChild(ButtonWidget.builder(Text.literal(name+"     "+value),b->{}).dimensions(x,y,264,25).build());
+    }
+    @Override public void render(DrawContext c,int mouseX,int mouseY,float delta) {
+        renderBackground(c,mouseX,mouseY,delta);
+        int x=(width-470)/2,y=(height-330)/2;
+        c.fill(x,y,x+470,y+330,0xF008080D);
+        c.fill(x,y,x+470,y+3,0xFFFF2038);
+        c.fill(x+10,y+52,x+152,y+282,0xFF121219);
+        c.fill(x+160,y+52,x+460,y+282,0xFF121219);
+        c.fill(x+160,y+52,x+460,y+54,0xFF7D1725);
+        c.drawTextWithShadow(textRenderer,Text.literal("RC CLIENT"),x+16,y+17,0xFFFF334A);
+        c.drawTextWithShadow(textRenderer,Text.literal("CLIENT CONTROL CENTER  /  RIGHT SHIFT"),x+116,y+20,0xFFB9B9C2);
+        c.drawTextWithShadow(textRenderer,Text.literal(category.toUpperCase(java.util.Locale.ROOT)),x+176,y+63,0xFFFFFFFF);
+        if(category.equals("Cosmetics")) {
+            c.drawTextWithShadow(textRenderer,Text.literal("Equipped cosmetics render on your player in-world."),x+176,y+190,0xFFFF8792);
+            c.drawTextWithShadow(textRenderer,Text.literal("Crown, cape and pet styles can be cycled above."),x+176,y+205,0xFFB8B8C0);
+        } else if(category.equals("HUD")) {
+            c.drawTextWithShadow(textRenderer,Text.literal("Compact PvP HUD • toggle each widget"),x+176,y+270,0xFFB8B8C0);
+        } else if(category.equals("Accounts")) {
+            c.drawTextWithShadow(textRenderer,Text.literal("Microsoft authentication integration is not implemented."),x+176,y+132,0xFFFFC45C);
+        } else if(category.equals("Waypoints")) {
+            c.drawTextWithShadow(textRenderer,Text.literal(RCClient.getSavedWaypoint().isEmpty()?"No waypoint saved":"Saved: "+RCClient.getSavedWaypoint()),x+176,y+170,0xFFFFC45C);
+        } else if(category.equals("Integrations")) {
+            c.drawTextWithShadow(textRenderer,Text.literal("Performance mods remain separate Fabric installations."),x+176,y+150,0xFFB8B8C0);
         }
-        super.render(context, mouseX, mouseY, delta);
+        super.render(c,mouseX,mouseY,delta);
     }
-
-    @Override public boolean shouldPause() { return false; }
+    @Override public boolean shouldPause(){return false;}
 }
