@@ -46,7 +46,7 @@ public class RCMenuScreen extends Screen {
             addCosmeticButton(contentX, y + 64, "Pet", RCClient.getPetStyle(), RCClient::nextPetStyle);
         } else if (category.equals("Video")) {
             this.addDrawableChild(ButtonWidget.builder(Text.literal("Open Minecraft Video Settings"), b ->
-                    MinecraftClient.getInstance().setScreen(new GameOptionsScreen(this, MinecraftClient.getInstance().options)))
+                    MinecraftClient.getInstance().setScreen(new VideoOptionsScreen(this, MinecraftClient.getInstance(), MinecraftClient.getInstance().options)))
                     .dimensions(contentX, y, 220, 24).build());
             this.addDrawableChild(ButtonWidget.builder(Text.literal("Apply Max FPS preset"), b -> {
                 RCClient.applyMaxFpsPreset();
