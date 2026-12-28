@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(TitleScreen.class)
 public class TitleScreenMixin {
-    @Inject(method="init",at=@At("HEAD"))
-    private void rcclient$openCustomMenu(CallbackInfo ci){
+    @Inject(method = "init", at = @At("TAIL"))
+    private void rcclient$openCustomMenu(CallbackInfo ci) {
         MinecraftClient.getInstance().setScreen(new RCMainMenuScreen());
     }
 }

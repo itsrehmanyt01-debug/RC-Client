@@ -9,8 +9,7 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.rehmanyt.rcclient.RCClient",
-      "com.rehmanyt.rcclient.RCMenuBootstrap"
+      "com.rehmanyt.rcclient.RCClient"
     ]
   },
   "mixins": ["rcclient.mixins.json"],
