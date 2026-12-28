@@ -13,6 +13,10 @@ public class RCClient implements ClientModInitializer {
     private static boolean hudEnabled = true, fpsEnabled = true, cpsEnabled = true, coordsEnabled;
     private static int leftClicks, rightClicks;
     private static long cpsWindowStart = System.currentTimeMillis();
+    private static int crownIndex, capeIndex, petIndex;
+    private static final String[] CROWNS = {"None", "Royal", "Flame", "Shadow"};
+    private static final String[] CAPES = {"None", "Crimson", "Animated Red", "Galaxy"};
+    private static final String[] PETS = {"None", "Mini Dragon", "Fox", "Bee"};
 
     @Override
     public void onInitializeClient() {
@@ -62,6 +66,13 @@ public class RCClient implements ClientModInitializer {
     public static void setCpsEnabled(boolean value) { cpsEnabled = value; }
     public static boolean isCoordsEnabled() { return coordsEnabled; }
     public static void setCoordsEnabled(boolean value) { coordsEnabled = value; }
+
+    public static String getCrownStyle() { return CROWNS[crownIndex]; }
+    public static String getCapeStyle() { return CAPES[capeIndex]; }
+    public static String getPetStyle() { return PETS[petIndex]; }
+    public static void nextCrownStyle() { crownIndex = (crownIndex + 1) % CROWNS.length; }
+    public static void nextCapeStyle() { capeIndex = (capeIndex + 1) % CAPES.length; }
+    public static void nextPetStyle() { petIndex = (petIndex + 1) % PETS.length; }
 
     public static void applyMaxFpsPreset() {
         MinecraftClient client = MinecraftClient.getInstance();
