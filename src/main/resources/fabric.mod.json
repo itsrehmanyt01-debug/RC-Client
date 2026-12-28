@@ -8,7 +8,10 @@
   "icon": "icon.png",
   "environment": "client",
   "entrypoints": {
-    "client": ["com.rehmanyt.rcclient.RCClient"]
+    "client": [
+      "com.rehmanyt.rcclient.RCClient",
+      "com.rehmanyt.rcclient.RCMenuBootstrap"
+    ]
   },
   "mixins": ["rcclient.mixins.json"],
   "depends": {

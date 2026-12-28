@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.rehmanyt.rcclient.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["TitleScreenMixin", "SplashOverlayMixin"],
+  "client": [],
   "injectors": { "defaultRequire": 1 }
 }
