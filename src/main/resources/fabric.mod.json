@@ -5,6 +5,7 @@
   "name": "RC Client",
   "description": "Client-side FPS and PvP utility mod.",
   "authors": ["Rehman YT"],
+  "icon": "icon.png",
   "environment": "client",
   "entrypoints": {
     "client": ["com.rehmanyt.rcclient.RCClient"]
