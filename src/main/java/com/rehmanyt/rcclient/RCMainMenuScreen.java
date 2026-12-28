@@ -4,7 +4,6 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.screen.TitleScreen;
 import net.minecraft.client.gui.screen.world.SelectWorldScreen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
 import net.minecraft.client.gui.screen.option.OptionsScreen;
@@ -62,9 +61,10 @@ public final class RCMainMenuScreen extends Screen {
     @Override public void render(DrawContext c, int mx, int my, float delta) {
         drawScene(c);
         int cx=width/2;
-        c.drawCenteredTextWithShadow(textRenderer,Text.literal("MINECRAFT"),cx,Math.max(14,height/12),0xFFF0E8E8);
-        c.drawCenteredTextWithShadow(textRenderer,Text.literal("RC CLIENT"),cx,Math.max(34,height/12+24),0xFFFF263F);
-        c.drawCenteredTextWithShadow(textRenderer,Text.literal("Play. Improve. Dominate."),cx,Math.max(58,height/12+47),0xFFE7DCE0);
+        c.drawCenteredTextWithShadow(textRenderer,Text.literal("♛"),cx,Math.max(12,height/18),0xFFFF263F);
+        c.drawCenteredTextWithShadow(textRenderer,Text.literal("RC"),cx,Math.max(31,height/18+22),0xFFFF263F);
+        c.drawCenteredTextWithShadow(textRenderer,Text.literal("CLIENT"),cx,Math.max(53,height/18+43),0xFFF2E9EC);
+        c.drawCenteredTextWithShadow(textRenderer,Text.literal("Play. Improve. Dominate."),cx,Math.max(73,height/18+64),0xFFE7DCE0);
 
         panel(c,12,12,Math.min(148,width/3),25);
         c.drawTextWithShadow(textRenderer,Text.literal(MinecraftClient.getInstance().getCurrentFps()+" FPS"),21,20,0xFFFFFFFF);
