@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "rcclient",
+  "version": "${version}",
+  "name": "RC Client",
+  "description": "Client-side FPS and PvP utility mod.",
+  "authors": ["Rehman YT"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.rehmanyt.rcclient.RCClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
