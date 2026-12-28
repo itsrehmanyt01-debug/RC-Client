@@ -3,6 +3,11 @@ package com.rehmanyt.rcclient;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.minecraft.client.render.entity.PlayerEntityRenderer;
+import net.minecraft.client.render.entity.feature.FeatureRendererContext;
+import net.minecraft.client.render.entity.model.PlayerEntityModel;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.text.Text;
@@ -20,6 +25,14 @@ public class RCClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, helper, context) -> {
+            if (entityRenderer instanceof PlayerEntityRenderer playerRenderer) {
+                @SuppressWarnings("unchecked")
+                FeatureRendererContext<PlayerEntityRenderState, PlayerEntityModel> featureContext =
+                        (FeatureRendererContext<PlayerEntityRenderState, PlayerEntityModel>) (Object) playerRenderer;
+                helper.register(new RCCosmeticFeatureRenderer(featureContext));
+            }
+        });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.getWindow() == null) return;
             long window = client.getWindow().getHandle();

@@ -100,7 +100,7 @@ public class RCMenuScreen extends Screen {
         context.drawTextWithShadow(this.textRenderer, Text.literal("CLIENT CONTROL CENTER"), x + 116, y + 16, 0xFFAAAAAA);
         context.drawTextWithShadow(this.textRenderer, Text.literal(category.toUpperCase(java.util.Locale.ROOT)), x + 139, y + 47, 0xFFFFFFFF);
         if (category.equals("Cosmetics")) {
-            context.drawTextWithShadow(this.textRenderer, Text.literal("Selections are saved in this session; 3D rendering is coming next."),
+            context.drawTextWithShadow(this.textRenderer, Text.literal("3D crown, cape and pet render on your player model."),
                     x + 139, y + 158, 0xFFFFA0A8);
         } else if (category.equals("Integrations")) {
             context.drawTextWithShadow(this.textRenderer, Text.literal("Detected mods can be used for deeper integration."),
