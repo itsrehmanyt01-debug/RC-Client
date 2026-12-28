@@ -4,7 +4,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.screen.option.GameOptionsScreen;
+import net.minecraft.client.gui.screen.option.VideoOptionsScreen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
 
@@ -38,7 +38,7 @@ public class RCMenuScreen extends Screen {
                 b.setMessage(Text.literal("Preset applied!"));
             }).dimensions(contentX, y, 220, 24).build());
             this.addDrawableChild(ButtonWidget.builder(Text.literal("Open Video Settings"), b ->
-                    MinecraftClient.getInstance().setScreen(new GameOptionsScreen(this, MinecraftClient.getInstance().options)))
+                    MinecraftClient.getInstance().setScreen(new VideoOptionsScreen(this, MinecraftClient.getInstance(), MinecraftClient.getInstance().options)))
                     .dimensions(contentX, y + 32, 220, 24).build());
         } else if (category.equals("Cosmetics")) {
             addCosmeticButton(contentX, y, "Crown", RCClient.getCrownStyle(), RCClient::nextCrownStyle);
