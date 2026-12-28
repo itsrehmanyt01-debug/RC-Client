@@ -16,6 +16,8 @@ import org.lwjgl.glfw.GLFW;
 public class RCClient implements ClientModInitializer {
     private static boolean menuKeyWasDown, leftWasDown, rightWasDown;
     private static boolean hudEnabled = true, fpsEnabled = true, cpsEnabled = true, coordsEnabled;
+    private static boolean keystrokesEnabled = true, waypointEnabled;
+    private static String savedWaypoint = "";
     private static int leftClicks, rightClicks;
     private static long cpsWindowStart = System.currentTimeMillis();
     private static int crownIndex, capeIndex, petIndex;
@@ -67,8 +69,36 @@ public class RCClient implements ClientModInitializer {
                 String pos = String.format(java.util.Locale.ROOT, "XYZ: %.1f / %.1f / %.1f",
                         client.player.getX(), client.player.getY(), client.player.getZ());
                 context.drawTextWithShadow(client.textRenderer, Text.literal(pos), 8, y, 0xFFFFFFFF);
+                y += 12;
             }
+            if (waypointEnabled && !savedWaypoint.isEmpty()) {
+                context.drawTextWithShadow(client.textRenderer, Text.literal("WAYPOINT: " + savedWaypoint), 8, y, 0xFFFFC45C);
+            }
+            if (keystrokesEnabled) renderKeystrokes(context, client);
         });
+    }
+
+    private static void renderKeystrokes(DrawContext context, MinecraftClient client) {
+        int x = 8, y = client.getWindow().getScaledHeight() - 92;
+        drawKey(context, client, "W", x + 26, y, client.options.forwardKey.isPressed());
+        drawKey(context, client, "A", x, y + 26, client.options.leftKey.isPressed());
+        drawKey(context, client, "S", x + 26, y + 26, client.options.backKey.isPressed());
+        drawKey(context, client, "D", x + 52, y + 26, client.options.rightKey.isPressed());
+        drawKey(context, client, "SPACE", x + 78, y + 26, client.options.jumpKey.isPressed(), 48);
+        drawKey(context, client, "SHIFT", x, y + 52, client.options.sneakKey.isPressed(), 48);
+        drawKey(context, client, "CTRL", x + 52, y + 52, client.options.sprintKey.isPressed(), 48);
+    }
+
+    private static void drawKey(DrawContext context, MinecraftClient client, String label, int x, int y, boolean pressed) {
+        drawKey(context, client, label, x, y, pressed, 22);
+    }
+
+    private static void drawKey(DrawContext context, MinecraftClient client, String label, int x, int y, boolean pressed, int width) {
+        int color = pressed ? 0xFFE52B42 : 0xCC17171D;
+        context.fill(x, y, x + width, y + 22, color);
+        context.fill(x, y, x + width, y + 2, pressed ? 0xFFFF8792 : 0xFF55555F);
+        int textWidth = client.textRenderer.getWidth(label);
+        context.drawTextWithShadow(client.textRenderer, Text.literal(label), x + (width - textWidth) / 2, y + 7, 0xFFFFFFFF);
     }
 
     public static boolean isHudEnabled() { return hudEnabled; }
@@ -79,6 +109,20 @@ public class RCClient implements ClientModInitializer {
     public static void setCpsEnabled(boolean value) { cpsEnabled = value; }
     public static boolean isCoordsEnabled() { return coordsEnabled; }
     public static void setCoordsEnabled(boolean value) { coordsEnabled = value; }
+    public static boolean isKeystrokesEnabled() { return keystrokesEnabled; }
+    public static void setKeystrokesEnabled(boolean value) { keystrokesEnabled = value; }
+    public static boolean isWaypointEnabled() { return waypointEnabled; }
+    public static void setWaypointEnabled(boolean value) { waypointEnabled = value; }
+    public static String getSavedWaypoint() { return savedWaypoint; }
+    public static void saveCurrentWaypoint() {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player != null) {
+            savedWaypoint = String.format(java.util.Locale.ROOT, "%.1f, %.1f, %.1f",
+                    client.player.getX(), client.player.getY(), client.player.getZ());
+            waypointEnabled = true;
+        }
+    }
+    public static void clearWaypoint() { savedWaypoint = ""; waypointEnabled = false; }
 
     public static String getCrownStyle() { return CROWNS[crownIndex]; }
     public static String getCapeStyle() { return CAPES[capeIndex]; }
