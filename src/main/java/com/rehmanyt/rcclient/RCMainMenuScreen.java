@@ -15,13 +15,12 @@ public final class RCMainMenuScreen extends Screen {
 
     @Override protected void init() {
         int gap = Math.max(5, height / 105);
-        int bw = Math.min(300, Math.max(118, (width - 44) / 2));
         int full = Math.min(620, width - 32);
         int x = (width - full) / 2;
         int halfGap = 8;
         int half = (full - halfGap) / 2;
-        int top = Math.max(104, (int)(height * 0.405));
-        int h = Math.max(22, Math.min(31, height / 17));
+        int top = Math.max(96, (int)(height * 0.43));
+        int h = Math.max(24, Math.min(34, height / 17));
         addDrawableChild(ButtonWidget.builder(Text.literal("▶   Singleplayer"),
                 b -> MinecraftClient.getInstance().setScreen(new SelectWorldScreen(this)))
                 .dimensions((width-full)/2, top, full, h).build());
